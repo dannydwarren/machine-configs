@@ -1,0 +1,6 @@
+{
+  "appId": "agent-workspaces",
+  "appType": "PowerShell",
+  "environments": "JobNimbus",
+  "notes": "One VS Code workspace per parallel agent session, all three pointed at C:\\src. The folder path is absolute rather than '.' so the file resolves to the clone root wherever it is opened from. git.autoRepositoryDetection is 'openEditors' because a workspace rooted at the clone root otherwise discovers every repo beneath it and runs git in each, and with core.fsmonitor enabled that spawns one fsmonitor daemon per repo; 'openEditors' keeps Source Control working for files actually open. repositoryScanMaxDepth 0 stops the subfolder scan that finds those repos. verification reports whether every workspace file is present; upgrade treats each file hash as the version, so edits here ship on the next configure."
+}

@@ -138,7 +138,9 @@
     "Python.Python.3.14",
     "Twingate.Client",
     "Okta.OktaVerify",
-    "danny.wslconfig"
+    "danny.wslconfig",
+    "agent-workspaces",
+    "git.fsmonitor.opt-in"
   ],
   "todo": [
     "JobNimbus .npmrc (secure) - maybe empty with prompt? [npm config edit]",

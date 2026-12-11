@@ -1,0 +1,12 @@
+{
+	"folders": [
+		{
+			"path": "C:\\src"
+		}
+	],
+	"settings": {
+		"git.autoRepositoryDetection": "openEditors",
+		"git.repositoryScanMaxDepth": 0,
+		"git.autorefresh": false
+	}
+}
