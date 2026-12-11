@@ -1,4 +1,4 @@
-﻿Set-PSReadLineOption -PredictionSource History -PredictionViewStyle ListView
+﻿Set-PSReadLineOption -PredictionSource History -PredictionViewStyle InlineView
 
 $OneDrive = "$env:UserProfile\OneDrive"
 mkdir $OneDrive -ErrorAction Ignore
@@ -30,9 +30,7 @@ function setLocationToSrc() {
 setLocationToSrc
 
 function applyTheme() {
-  $env:POSH_GIT_ENABLED = $true
   oh-my-posh init pwsh --config c:\src\machine-configs\powershell\ben.omp.json | Invoke-Expression
-  Enable-PoshLineError
 }
 
 if ($PSVersionTable.PSVersion.Major -gt 5) {
