@@ -7,6 +7,8 @@
 	"settings": {
 		"git.autoRepositoryDetection": "openEditors",
 		"git.repositoryScanMaxDepth": 0,
-		"git.autorefresh": false
+		"git.autorefresh": false,
+		"vitest.configSearchPatternInclude": "**/vitest-explorer-opt-in.config.ts",
+		"vitest.ignoreWorkspace": true
 	}
 }
