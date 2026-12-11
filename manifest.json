@@ -137,7 +137,8 @@
     "Snowflake Key Pair",
     "Python.Python.3.14",
     "Twingate.Client",
-    "Okta.OktaVerify"
+    "Okta.OktaVerify",
+    "danny.wslconfig"
   ],
   "todo": [
     "JobNimbus .npmrc (secure) - maybe empty with prompt? [npm config edit]",
