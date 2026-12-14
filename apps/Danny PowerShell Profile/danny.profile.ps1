@@ -53,6 +53,54 @@ function clone-repo($repositoryOrganization, $repositoryName) {
   }
 }
 
+function update-default-branches() {
+  $repos = Get-ChildItem $src -Directory | Where-Object { Test-Path "$($_.FullName)\.git" -PathType Container }
+  $done = [System.Collections.Concurrent.ConcurrentBag[int]]::new()
+  $failures = $repos | ForEach-Object -Parallel {
+    $path = $_.FullName
+    $originHead = git -C $path symbolic-ref --short refs/remotes/origin/HEAD 2>$null
+    if (-not $originHead) {
+      git -C $path remote set-head origin -a 2>&1 | Out-Null
+      $originHead = git -C $path symbolic-ref --short refs/remotes/origin/HEAD 2>$null
+    }
+
+    $reason = $null
+    if (-not $originHead) {
+      $reason = "no origin/HEAD"
+    }
+    else {
+      $branch = $originHead -replace '^origin/', ''
+      if ((git -C $path branch --show-current) -eq $branch) {
+        if (git -C $path status --porcelain) {
+          $reason = "$branch checked out with uncommitted changes"
+        }
+        else {
+          $output = git -C $path fetch origin $branch 2>&1
+          if (-not $LASTEXITCODE) { $output = git -C $path merge --ff-only "refs/remotes/origin/$branch" 2>&1 }
+          if ($LASTEXITCODE) { $reason = ($output | Select-Object -Last 1) }
+        }
+      }
+      else {
+        $output = git -C $path fetch origin "${branch}:${branch}" 2>&1
+        if ($LASTEXITCODE) { $reason = ($output | Select-Object -Last 1) }
+      }
+    }
+
+    if ($reason) {
+      [pscustomobject]@{ Repo = $_.Name; Reason = $reason }
+    }
+    ($using:done).Add(1)
+    Write-Progress -Activity "Updating default branches" -Status $_.Name -PercentComplete (($using:done).Count / ($using:repos).Count * 100)
+  } -ThrottleLimit 32
+  Write-Progress -Activity "Updating default branches" -Completed
+
+  Write-Host "Updated $($repos.Count - @($failures).Count) of $($repos.Count) repositories" -ForegroundColor Green
+  if ($failures) {
+    Write-Host "Not updated:" -ForegroundColor Yellow
+    $failures | Sort-Object Repo | ForEach-Object { Write-Host "  $($_.Repo): $($_.Reason)" }
+  }
+}
+
 #First Time Setup: https://jobnimbus.atlassian.net/wiki/spaces/DEV/pages/2054684772/Setup+AWS+CLI
 #OPTIONS: aws configure list-profiles
 function setAwsProfile($awsProfile) {
