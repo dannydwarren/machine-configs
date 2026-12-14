@@ -137,6 +137,7 @@
           ],
           "template": " {{ .HEAD }}{{ if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }}<p:git:behind> {{ .Working.String }}</>{{ end }}{{ if and (.Staging.Changed) (.Working.Changed) }}{{ end }}{{ if .Staging.Changed }}<p:git:ahead> {{ .Staging.String }}</>{{ end }}",
           "options": {
+            "fetch_status": true,
             "source": "cli",
             "branch_icon": "<p:yellow>\udb81\ude2c</> ",
             "branch_identical_icon": "<p:cyan>\u2261</>",
