@@ -1,5 +1,5 @@
 {
-  "appId": "danny.wslconfig",
+  "appId": "wslconfig",
   "appType": "PowerShell",
   "environments": "JobNimbus",
   "notes": "WSL2 defaults its VM ceiling to 50% of host RAM and holds Linux page cache inside that ceiling, so vmmemWSL grows far past what the containers actually use. memory caps the VM, swap is set explicitly because its default is 25% of the cap, and autoMemoryReclaim is pinned to dropCache so the most aggressive reclaim survives a change of default. memory=16GB assumes a 64GB host and enough headroom for the Elasticsearch, Couchbase and node containers the JobNimbus harnesses run. verification reports whether the file is present; upgrade treats the file hash as the version, so editing .wslconfig here ships to the machine on the next configure. Both install and upgrade run 'wsl --shutdown' to apply the change, which stops all running distros and containers."
