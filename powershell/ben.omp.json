@@ -1,7 +1,8 @@
-﻿{
+{
   "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
   "version": 4,
   "final_space": true,
+  "streaming": 100,
   "console_title_template": "{{.Folder}}",
   "palette": {
     "error": "#d16969",
@@ -91,10 +92,7 @@
           "style": "plain",
           "foreground": "p:console:foreground",
           "background": "transparent",
-          "template": " <#8931ff>\ue77f</>{{ if .Full }} {{ .Full }}{{ end }}",
-          "options": {
-            "fetch_version": false
-          }
+          "template": " <#8931ff>\ue77f</>"
         },
         {
           "type": "node",
@@ -103,7 +101,6 @@
           "background": "transparent",
           "template": " {{ .PackageManagerIcon }} <#5fa04e>\ue718</> {{ if .Full }}{{ .Full }}{{ end }}",
           "options": {
-            "fetch_version": true,
             "fetch_package_manager": true,
             "yarn_icon": "<#2c8ebb>\ue6a7</>",
             "npm_icon": "<#ff4300>\ue71e</>",
@@ -116,10 +113,7 @@
           "style": "plain",
           "foreground": "p:console:foreground",
           "background": "transparent",
-          "template": " <#ff4300>\ue753</> {{ if .Full }}{{ .Full }}{{ end }}",
-          "options": {
-            "fetch_version": true
-          }
+          "template": " <#ff4300>\ue753</> {{ if .Full }}{{ .Full }}{{ end }}"
         },
         {
           "alias": "FileTypes",
@@ -143,7 +137,6 @@
           ],
           "template": " {{ .HEAD }}{{ if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }}<p:git:behind> {{ .Working.String }}</>{{ end }}{{ if and (.Staging.Changed) (.Working.Changed) }}{{ end }}{{ if .Staging.Changed }}<p:git:ahead> {{ .Staging.String }}</>{{ end }}",
           "options": {
-            "fetch_status": true,
             "source": "cli",
             "branch_icon": "<p:yellow>\udb81\ude2c</> ",
             "branch_identical_icon": "<p:cyan>\u2261</>",
