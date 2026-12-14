@@ -1,4 +1,3 @@
 ﻿jobnimbus-frontend
 sumoquote
 dotnet-monolith
-jncore-monolith
