@@ -9,6 +9,27 @@
 		"git.repositoryScanMaxDepth": 0,
 		"git.autorefresh": false,
 		"vitest.configSearchPatternInclude": "**/vitest-explorer-opt-in.config.ts",
-		"vitest.ignoreWorkspace": true
+		"vitest.ignoreWorkspace": true,
+		"files.watcherExclude": {
+			"**/node_modules/**": true,
+			"**/bin/**": true,
+			"**/obj/**": true,
+			"**/dist/**": true,
+			"**/.nx/**": true,
+			"**/TestResults/**": true,
+			"**/tmp/**": true,
+			"**/.git/objects/**": true
+		},
+		"search.exclude": {
+			"**/node_modules": true,
+			"**/bin": true,
+			"**/obj": true,
+			"**/dist": true,
+			"**/.nx": true,
+			"**/TestResults": true
+		},
+		"dotnet.defaultSolution": "disable",
+		"dotnet.backgroundAnalysis.analyzerDiagnosticsScope": "none",
+		"dotnet.backgroundAnalysis.compilerDiagnosticsScope": "openFiles"
 	}
 }
