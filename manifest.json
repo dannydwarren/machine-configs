@@ -140,7 +140,8 @@
     "Okta.OktaVerify",
     "wslconfig",
     "agent-workspaces",
-    "git.fsmonitor.opt-in"
+    "git.fsmonitor.opt-in",
+    "Notion.Notion"
   ],
   "todo": [
     "JobNimbus .npmrc (secure) - maybe empty with prompt? [npm config edit]",
